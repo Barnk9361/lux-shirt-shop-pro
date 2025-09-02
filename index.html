@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Lux Shirt</title>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="./assets/lux-logo.svg" alt="LUX"/>
+        <strong>Lux Shirt</strong>
+      </div>
+      <nav>
+        <a href="#catalog">สินค้า</a>
+        <a href="#about">เกี่ยวกับ</a>
+        <a href="./admin.html">แอดมิน</a>
+        <a href="javascript:void(0)" class="btn outline" onclick="_toggleDrawer(true)">ตะกร้า <span id="cart-badge" class="badge">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <h1 id="store-name">Lux Shirt</h1>
+        <p id="store-slogan">Premium Shirts for Everyday Confidence</p>
+        <button class="btn" onclick="location.href='#catalog'">เลือกซื้อเลย</button>
+      </div>
+      <img id="hero-img" src="./assets/hero.svg" alt="LUX banner"/>
+    </section>
+
+    <section id="catalog" class="container">
+      <h2 class="section-title">Catalog</h2>
+      <div id="catalog-grid" class="grid"></div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <div class="cols">
+          <div class="box">
+            <h4>วัสดุระดับพรีเมียม</h4>
+            <p>เราเลือกผ้าและวัสดุที่คุณภาพสูง เพื่อสัมผัสที่นุ่ม เบา และระบายอากาศดี</p>
+          </div>
+          <div class="box">
+            <h4>ดีไซน์เหนือระดับ</h4>
+            <p>เรียบแต่ดูดี ใส่ทำงานก็ได้ ใส่เที่ยวก็ดี สร้างความมั่นใจทุกวัน</p>
+          </div>
+          <div class="box">
+            <h4>บริการจริงใจ</h4>
+            <p>ดูแลคุณตั้งแต่ก่อนซื้อ จนถึงหลังการขาย ถาม-ตอบไว ผ่านกล่องแชท</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer>
+      © 2025 Lux Shirt • <a href="./admin.html">admin.html</a>
+    </footer>
+  </div>
+
+  <!-- Drawer Cart -->
+  <aside id="drawer" class="drawer">
+    <header>ตะกร้าสินค้า</header>
+    <div class="content">
+      <div id="cart-items"></div>
+    </div>
+    <footer>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong>รวม</strong>
+        <strong id="cart-total">฿0.00</strong>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;">
+        <button class="btn outline" onclick="_toggleDrawer(false)" style="flex:1;">ปิด</button>
+        <button class="btn" style="flex:1;">ชำระเงิน</button>
+      </div>
+    </footer>
+  </aside>
+
+  <!-- Chat Widget -->
+  <div class="chat-widget">
+    <button id="chat-toggle" class="btn chat-toggle">💬</button>
+    <div id="chat-box" class="chat-box">
+      <header>แชทกับเรา</header>
+      <div id="chat-name-gate" style="display:none;padding:12px;">
+        <label>ใส่ชื่อของคุณเพื่อเริ่มแชท</label>
+        <input id="cust-name" type="text" placeholder="ชื่อของคุณ"/>
+        <button id="save-name" class="btn" style="margin-top:8px;">เริ่มแชท</button>
+      </div>
+      <div id="chat-messages" class="messages"></div>
+      <form id="chat-form">
+        <input id="chat-input" type="text" placeholder="พิมพ์ข้อความ..."/>
+        <button class="btn" type="submit">ส่ง</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./utils.js"></script>
+  <script type="module" src="./api.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
